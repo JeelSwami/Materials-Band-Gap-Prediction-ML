@@ -18,7 +18,7 @@ on real Materials Project data - only the data source differs.
 To run this on REAL data instead: swap `generate_synthetic_materials_data()`
 for a query to the Materials Project API (materialsproject.org, free API key).
 
-Author: [Your Name]
+Author: Jeel Swami
 """
 
 import numpy as np
@@ -99,7 +99,7 @@ def train_models(df):
 def plot_results(results, feature_names):
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
-    # Predicted vs actual for best model (Random Forest)
+    # Predicted vs actual for the Random Forest model
     rf = results["Random Forest"]
     axes[0].scatter(rf["y_test"], rf["preds"], alpha=0.6, color="darkred")
     lims = [0, max(rf["y_test"].max(), rf["preds"].max()) + 0.3]

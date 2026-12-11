@@ -1,4 +1,4 @@
-# Materials Informatics: Predicting Semiconductor Band Gap from Atomic Descriptors
+# Predicting band gap from atomic descriptors with machine learning
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue)
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.3+-f89939)
@@ -7,30 +7,28 @@
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey)](LICENSE)
 
-A machine learning pipeline for predicting a material's electronic band gap
-from composition-derived physical descriptors, the same type of workflow
-used in real materials discovery and high-throughput screening research.
+A machine learning pipeline that predicts a material's electronic band gap
+from composition-derived descriptors, on a synthetic dataset.
 
 ## What this demonstrates
 
-- **Materials informatics workflow**: physical descriptors → feature
-  engineering → ML model → property prediction (same structure as pipelines
+- Materials informatics workflow: physical descriptors → ML model →
+  property prediction (same structure as pipelines
   built on the Materials Project / AFLOW / OQMD databases)
-- Comparing multiple models (Linear Regression vs. Random Forest) and
-  interpreting *why* one performs better, not just reporting accuracy
-- Feature importance analysis to connect model output back to physical
-  understanding, which is critical for making ML results useful to domain scientists
-- Clean, reproducible scikit-learn pipeline
+- Comparison of Linear Regression and Random Forest, with an explanation
+  of the difference
+- Feature importance analysis that relates the model output to bonding physics
+- Fixed random seeds, so results are reproducible
 
 ## A note on the data
 
-Real materials property databases (Materials Project, AFLOW) require an
-internet connection and API key. To keep this project fully reproducible
+Real materials property databases (Materials Project, AFLOW) need an
+internet connection, and the Materials Project also needs an API key. To keep this project fully reproducible
 offline, the dataset is **synthetic but physically motivated**: band gap is
 generated from atomic descriptors using real solid-state trends (e.g., band
 gap increasing with electronegativity difference / bond ionicity, per
-Pauling's and Phillips' models of semiconductor bonding), plus realistic
-noise.
+Pauling's and Phillips' models of semiconductor bonding), plus Gaussian
+noise (σ = 0.25 eV).
 
 The modeling code is written to be a drop-in replacement: swap
 `generate_synthetic_materials_data()` for a Materials Project API query and
@@ -44,10 +42,10 @@ importance) runs unchanged on real data.
 | Linear Regression | 0.232 | 0.985 |
 | Random Forest | 0.285 | 0.976 |
 
-Linear Regression slightly outperforms Random Forest here because the
-underlying physical relationship is close to linear/additive in these
-descriptors. This is a useful, honest result: it shows the value of trying
-simple models first rather than defaulting to more complex ones.
+Linear Regression has the lower error (MAE 0.232 against 0.285 eV on an
+80-sample test split) because the synthetic band gap is generated as a
+linear function of these descriptors plus Gaussian noise. For a linear
+target, the simpler model is the better choice.
 
 ![Materials ML results](plots/materials_ml_results.png)
 
@@ -68,7 +66,9 @@ python src/materials_bandgap_prediction.py
 ├── src/materials_bandgap_prediction.py
 ├── data/synthetic_materials_dataset.csv
 ├── plots/
-└── results_summary.txt
+├── results_summary.txt
+├── requirements.txt
+└── LICENSE
 ```
 
 ## Possible extensions
@@ -87,6 +87,4 @@ synthetic dataset), Matplotlib (the results figure).
 
 ## About
 
-Built as part of a portfolio transitioning from experimental condensed
-matter / materials physics research into applied data science and
-materials informatics roles.
+Part of a portfolio of data science projects by a condensed matter physicist.
